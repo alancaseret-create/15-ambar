@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis 15 Años - Ambar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="intro">
+    <h1 class="titulo">
+      <span class="mis">Mis</span>
+      <span class="quince">15</span>
+      <span class="anios">Años</span>
+    </h1>
+    <h2 class="nombre">Ambar</h2>
+  </div>
+
+  <div class="decoracion decoracion1"></div>
+  <div class="decoracion decoracion2"></div>
+
+  <section class="scroll-fotos">
+    <div class="foto" style="background-image: url('ambar2.jpeg');"></div>
+    <div class="foto" style="background-image: url('ambar1.jpeg');"></div>
+    <div class="foto" style="background-image: url('ambar3.jpeg');"></div>
+    <div class="foto" style="background-image: url('ambar4.jpeg');"></div>
+    <div class="foto" style="background-image: url('ambar5.jpeg');"></div>
+    <div class="foto" style="background-image: url('ambar6.jpeg');"></div>
+    <div class="foto" style="background-image: url('  AQ1|ambar7.jpeg');"></div>
+  </section>
+
+
+  <section class="contenido">
+    <h2>Te invito a celebrar conmigo 🎉</h2>
+    <p>El <strong>6 de diciembre</strong> a las <strong>20:00 hs</strong><br>
+      en <strong>Catamarca 148, Bella Vista</strong>.</p>
+
+    <div class="contador">
+      <h3>Faltan:</h3>
+      <div id="countdown"></div>
+    </div>
+
+    <div class="info-extra">
+      <div class="item">
+        <img src="traje.png" alt="Dress Code">
+        <p><strong>Dress code:</strong> Elegant Sport</p>
+      </div>
+      <div class="item">
+        <img src="mp.png" alt="Mercado Pago">
+        <p><strong>Alias:</strong> pepito.444.4443</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Ambar 💛</p>
+  </footer>
+
+  <script>
+    const countDownDate = new Date("Dec 6, 2025 20:00:00").getTime();
+    const countdownElement = document.getElementById("countdown");
+
+    const updateCountdown = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = countDownDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.innerHTML = `${days} días ${hours}h ${minutes}m ${seconds}s`;
+
+      if (distance < 0) {
+        clearInterval(updateCountdown);
+        countdownElement.innerHTML = "¡Hoy es el gran día! 🎉";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
